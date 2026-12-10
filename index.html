@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>M S Balaji · Software Engineer, AI agents and data</title>
-  <meta name="description" content="M S Balaji, software engineer in Bengaluru. Production AI agents on Claude Managed Agents and MCP, RAG, and data engineering on Azure Data Factory and Snowflake.">
+  <title>M S Balaji · Software Engineer</title>
+  <meta name="description" content="M S Balaji, software engineer in Bengaluru. I build AI agents, text-to-SQL and data tools that show their working. Some of them run live on this site.">
   <link rel="canonical" href="https://invenx.vercel.app/">
   <meta name="theme-color" content="#0e100f">
   <meta name="color-scheme" content="dark">
@@ -13,14 +13,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://invenx.vercel.app/">
   <meta property="og:title" content="M S Balaji · Software Engineer">
-  <meta property="og:description" content="AI agents that investigate production, and the data systems underneath them.">
+  <meta property="og:description" content="Messy data and plain questions in, answers you can check out. Projects you can try live.">
   <meta property="og:image" content="https://invenx.vercel.app/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="M S Balaji, Software Engineer. AI agents, RAG and data engineering.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="M S Balaji · Software Engineer">
-  <meta name="twitter:description" content="AI agents that investigate production, and the data systems underneath them.">
+  <meta name="twitter:description" content="Messy data and plain questions in, answers you can check out. Projects you can try live.">
   <meta name="twitter:image" content="https://invenx.vercel.app/assets/og.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -57,9 +57,9 @@
         <span class="mark-name">M S Balaji</span>
       </a>
       <nav class="nav" aria-label="Sections">
-        <a href="#work" data-nav="work">Work</a>
-        <a href="#experience" data-nav="experience">Experience</a>
         <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#work" data-nav="work">Work</a>
         <a href="#stack" data-nav="stack">Stack</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </nav>
@@ -83,15 +83,15 @@
         <div class="hero-copy">
           <p class="intro" id="intro"></p>
           <div class="cta">
-            <a class="btn btn-solid" id="cta-resume" href="assets/M_S_Balaji_Resume.pdf" target="_blank" rel="noopener">
+            <a class="btn btn-solid" id="cta-projects" href="#projects">
+              See what I've built
+              <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+            </a>
+            <a class="btn" id="cta-resume" href="assets/M_S_Balaji_Resume.pdf" target="_blank" rel="noopener">
               Resume <span class="btn-meta">PDF</span>
-              <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
             </a>
             <a class="btn" id="cta-github" href="https://github.com/Peduro" target="_blank" rel="noopener">
               GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
-            </a>
-            <a class="btn" id="cta-linkedin" href="https://www.linkedin.com/in/invenscien" target="_blank" rel="noopener">
-              LinkedIn <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
             </a>
           </div>
           <p class="now"><span class="pulse" aria-hidden="true"></span><span class="now-label">Now</span><span id="now"></span></p>
@@ -112,22 +112,47 @@
             </label>
           </div>
           <div class="term-chips" id="term-chips" aria-label="Quick commands"></div>
-          <p class="sr-only" id="term-hint">Try help, about, projects, experience, skills, resume or contact.</p>
+          <p class="sr-only" id="term-hint">Try help, about, projects, work, skills, resume or contact.</p>
         </div>
       </div>
     </section>
 
-    <section class="stats wrap" aria-label="Numbers from production">
-      <ol class="stat-list" id="stats"></ol>
+    <section class="section wrap" id="projects" aria-labelledby="proj-title">
+      <header class="sec-head" data-reveal>
+        <span class="sec-num">01</span>
+        <h2 class="sec-title" id="proj-title">Things I've <em>built</em></h2>
+        <p class="sec-aside">Side projects, built to understand a technique properly. The ones marked live run right in your browser.</p>
+      </header>
+      <div class="proj-grid" id="proj-grid"></div>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <header class="sec-head" data-reveal>
+        <span class="sec-num">02</span>
+        <h2 class="sec-title" id="about-title">How I <em>build</em></h2>
+        <p class="sec-aside">Four habits that show up in everything here, at work and outside it.</p>
+      </header>
+      <ol class="principles" id="principles"></ol>
+      <div class="about-foot" data-reveal>
+        <p class="mini-label">Exploring lately</p>
+        <ul class="chips-row" id="exploring"></ul>
+        <div id="offline-wrap" hidden>
+          <p class="mini-label">Away from the keyboard</p>
+          <ul class="chips-row" id="offline"></ul>
+        </div>
+      </div>
     </section>
 
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <header class="sec-head" data-reveal>
-        <span class="sec-num">01</span>
-        <h2 class="sec-title" id="work-title">Selected <em>work</em></h2>
-        <p class="sec-aside">Production systems from my current client project at tsworks. Client names are withheld.</p>
+        <span class="sec-num">03</span>
+        <h2 class="sec-title" id="work-title">Work</h2>
+        <p class="sec-aside" id="work-aside">Software Engineer at tsworks since Feb 2025. Client names are withheld.</p>
       </header>
 
+      <ol class="stat-list" id="stats" aria-label="Numbers from production"></ol>
+
+      <h3 class="sub-head" id="client-line" data-reveal>Client project</h3>
       <figure class="fig" data-reveal>
         <div class="fig-canvas">
           <canvas id="graph" aria-hidden="true"></canvas>
@@ -138,26 +163,13 @@
           that part of the product. Confirmed issues become Jira bugs. <span class="dim">Simulated traffic.</span>
         </figcaption>
       </figure>
-
       <div class="work-list" id="work-list"></div>
-    </section>
 
-    <section class="section wrap" id="experience" aria-labelledby="xp-title">
-      <header class="sec-head" data-reveal>
-        <span class="sec-num">02</span>
-        <h2 class="sec-title" id="xp-title">Experience</h2>
-        <p class="sec-aside">At tsworks since Feb 2025: agents, data platforms, payments and front ends.</p>
-      </header>
-      <div id="xp"></div>
-    </section>
+      <h3 class="sub-head" data-reveal>Earlier at tsworks</h3>
+      <div class="earlier" id="earlier"></div>
 
-    <section class="section wrap" id="projects" aria-labelledby="proj-title">
-      <header class="sec-head" data-reveal>
-        <span class="sec-num">03</span>
-        <h2 class="sec-title" id="proj-title">Side <em>projects</em></h2>
-        <p class="sec-aside">Things I build outside work, mostly to understand a technique properly.</p>
-      </header>
-      <div class="proj-grid" id="proj-grid"></div>
+      <h3 class="sub-head" data-reveal>Education</h3>
+      <p class="edu" id="edu" data-reveal></p>
     </section>
 
     <section class="section wrap" id="stack" aria-labelledby="stack-title">

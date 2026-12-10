@@ -17,14 +17,14 @@
 
   /* ---------------- render ---------------- */
   function render() {
-    document.title = `${S.name} · ${S.role}, AI agents and data`;
+    document.title = `${S.name} · ${S.role}`;
     $("#kicker").innerHTML = `<span class="k-name">${esc(S.name)} · </span>${esc(S.role)} · ${esc(S.location.split(",")[0])}`;
     $("#headline").innerHTML = emph(S.headline);
     $("#intro").textContent = S.intro;
     $("#now").textContent = S.now;
 
     for (const [id, href] of [["#cta-resume", S.resume], ["#c-resume", S.resume], ["#cta-github", S.github],
-      ["#c-github", S.github], ["#cta-linkedin", S.linkedin], ["#c-linkedin", S.linkedin]]) {
+      ["#c-github", S.github], ["#c-linkedin", S.linkedin]]) {
       const a = $(id); if (a) a.href = href;
     }
     const mail = $("#mail");
@@ -32,8 +32,54 @@
     mail.textContent = S.email;
     $("#year").textContent = new Date().getFullYear();
 
-    // stats
-    $("#stats").innerHTML = S.stats.map((s) => {
+    // projects: featured first, then live ones, then the rest (stable otherwise)
+    const rank = (p) => (p.featured ? 2 : 0) + (p.links && p.links.live ? 1 : 0);
+    const projects = S.projects.map((p, i) => [p, i]).sort((a, b) => rank(b[0]) - rank(a[0]) || a[1] - b[1]).map((x) => x[0]);
+    $("#proj-grid").innerHTML = projects.map((p, i) => {
+      const L = p.links || {};
+      const live = L.live || L.demo || "";
+      const primary = live
+        ? `<a class="btn btn-solid btn-live" href="${esc(live)}"${ext(live)}>Try it live ${arrowNE}</a>`
+        : "";
+      const others = Object.entries(L).filter(([k, u]) => u && k !== "live" && k !== "demo").map(([k, u]) => {
+        const label = { code: "Source", writeup: "Write-up", docs: "Docs" }[k] || k;
+        return `<a href="${esc(u)}"${ext(u)}><span>${esc(label)}</span>${arrowNE}</a>`;
+      }).join("");
+      const linkRow = primary || others ? `<div class="card-links">${primary}${others}</div>` : "";
+      const metrics = (p.metrics || []).map(([v, l]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+      const badge = live ? '<span class="live-badge"><i aria-hidden="true"></i>Live</span>' : "";
+      const main = `
+        <div class="card-top"><span class="card-idx">P/${pad2(i + 1)}</span><span class="card-top-r">${badge}<span>${esc(p.year || "")}</span></span></div>
+        <h3 class="card-title">${esc(p.title)}</h3>
+        <p class="card-blurb">${esc(p.blurb)}</p>
+        ${p.points && p.points.length ? `<ul class="card-points">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
+      const tags = `<ul class="tags">${(p.tags || []).map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>`;
+      const cls = `card${p.featured ? " featured" : ""}${live ? " is-live" : ""}`;
+      if (p.featured) {
+        return `<article class="${cls}" data-reveal>
+          <div class="card-main">${main}${tags}</div>
+          <div class="card-aside">${metrics ? `<div class="metrics card-metrics">${metrics}</div>` : ""}${linkRow}</div>
+        </article>`;
+      }
+      return `<article class="${cls}" data-reveal>${main}${metrics ? `<div class="metrics card-metrics">${metrics}</div>` : ""}${tags}${linkRow}</article>`;
+    }).join("");
+
+    // how I build
+    $("#principles").innerHTML = (S.principles || []).map((x, i) => `
+      <li class="principle" data-reveal>
+        <span class="principle-num">${pad2(i + 1)}</span>
+        <h3 class="principle-title">${esc(x.title)}</h3>
+        <p class="principle-text">${esc(x.text)}</p>
+      </li>`).join("");
+    const chips = (arr) => arr.map((t) => `<li class="tag">${esc(t)}</li>`).join("");
+    $("#exploring").innerHTML = chips(S.exploring || []);
+    if (S.offline && S.offline.length) { $("#offline").innerHTML = chips(S.offline); $("#offline-wrap").hidden = false; }
+
+    // work
+    const W = S.work;
+    $("#work-aside").textContent = `${W.role} at ${W.org} since ${W.when.split(" - ")[0]}. Client names are withheld.`;
+    $("#client-line").textContent = W.client;
+    $("#stats").innerHTML = W.stats.map((s) => {
       const num = s.value != null
         ? `<span class="count" data-to="${s.value}">${s.value.toLocaleString("en-IN")}</span>`
         : esc(s.text);
@@ -43,62 +89,26 @@
         <span class="stat-note">${esc(s.note || "")}</span>
       </li>`;
     }).join("");
-
-    // selected work
-    $("#work-list").innerHTML = S.work.map((w, i) => `
-      <article class="work" id="w-${esc(w.id)}" data-reveal>
+    $("#work-list").innerHTML = W.highlights.map((w, i) => `
+      <article class="work" data-reveal>
         <div class="work-meta"><span class="work-idx">${pad2(i + 1)}</span><span>${esc(w.kind)}</span></div>
         <div class="work-main">
-          <h3 class="work-title">${esc(w.title)}</h3>
+          <h4 class="work-title">${esc(w.title)}</h4>
           <p class="work-body">${esc(w.body)}</p>
-          ${w.detail ? `<p class="work-detail">${esc(w.detail)}</p>` : ""}
         </div>
         <div class="work-side">
           <div class="metrics">${(w.metrics || []).map(([v, l]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
           <ul class="tags">${(w.stack || []).map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>
         </div>
       </article>`).join("");
-
-    // experience
-    $("#xp").innerHTML = S.experience.map((x) => `
-      <div class="xp-block" data-reveal>
-        <div class="xp-head">
-          <p class="xp-when">${esc(x.when)}</p>
-          <h3 class="xp-org">${esc(x.org)}</h3>
-          <p class="xp-role">${esc(x.role)}</p>
-          <p class="xp-place">${esc(x.place || "")}</p>
-        </div>
-        ${x.items && x.items.length ? `<ol class="xp-items">${x.items.map((it) => `
-          <li class="xp-item">
-            <h3>${esc(it.title)}</h3>
-            ${it.sub ? `<span class="xp-sub">${esc(it.sub)}</span>` : ""}
-            <p>${esc(it.text)}</p>
-          </li>`).join("")}</ol>` : "<div></div>"}
-      </div>`).join("");
-
-    // projects: featured first
-    const projects = [...S.projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-    $("#proj-grid").innerHTML = projects.map((p, i) => {
-      const links = Object.entries(p.links || {}).filter(([, u]) => u).map(([k, u]) => {
-        const label = { code: "Source", live: "Live demo", demo: "Live demo", writeup: "Write-up", docs: "Docs" }[k] || k;
-        return `<a href="${esc(u)}"${ext(u)}><span>${esc(label)}</span>${arrowNE}</a>`;
-      }).join("");
-      const metrics = (p.metrics || []).map(([v, l]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
-      const main = `
-        <div class="card-top"><span class="card-idx">P/${pad2(i + 1)}</span><span>${esc(p.year || "")}</span></div>
-        <h3 class="card-title">${esc(p.title)}</h3>
-        <p class="card-blurb">${esc(p.blurb)}</p>
-        ${p.points && p.points.length ? `<ul class="card-points">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
-      const tags = `<ul class="tags">${(p.tags || []).map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>`;
-      const linkRow = links ? `<div class="card-links">${links}</div>` : "";
-      if (p.featured) {
-        return `<article class="card featured" data-reveal>
-          <div class="card-main">${main}${tags}</div>
-          <div class="card-aside">${metrics ? `<div class="metrics card-metrics">${metrics}</div>` : ""}${linkRow}</div>
-        </article>`;
-      }
-      return `<article class="card" data-reveal>${main}${metrics ? `<div class="metrics card-metrics">${metrics}</div>` : ""}${tags}${linkRow}</article>`;
-    }).join("");
+    $("#earlier").innerHTML = W.earlier.map((x) => `
+      <article class="mini-card" data-reveal>
+        <h4>${esc(x.title)}</h4>
+        <span class="xp-sub">${esc(x.sub)}</span>
+        <p>${esc(x.text)}</p>
+      </article>`).join("");
+    const E = S.education;
+    $("#edu").innerHTML = `<span class="edu-degree">${esc(E.degree)}</span><span class="edu-meta">${esc(E.school)} · ${esc(E.year)}</span>`;
 
     // skills + certs
     $("#skills").innerHTML = S.skills.map(([k, items]) => `
@@ -109,7 +119,7 @@
     $("#certs").innerHTML = S.certifications.map((c) => `
       <li class="cert"><span class="cert-name">${esc(c.name)}</span><span class="cert-meta">${esc(c.by)} · ${esc(c.when)}</span></li>`).join("");
 
-    for (const k of ["#kbd-mod", "#kbd-mod-2"]) { const e = $(k); if (e) e.textContent = isMac ? "⌘" : "Ctrl"; }
+    for (const k of ["#kbd-mod", "#kbd-mod-2"]) { const e = $(k); if (e) e.textContent = isMac ? "\u2318" : "Ctrl"; }
   }
 
   /* ---------------- clock ---------------- */
@@ -165,10 +175,10 @@
     };
     const echo = (cmd) => print(`<div class="term-row">${promptHTML}<span class="term-cmd">${esc(cmd)}</span></div>`);
 
-    const visible = ["help", "about", "projects", "experience", "skills", "resume", "contact", "clear"];
+    const visible = ["help", "about", "projects", "work", "skills", "resume", "contact", "clear"];
     const describe = {
-      help: "list commands", about: "who I am, briefly", projects: "side projects and work highlights",
-      experience: "where I've worked", skills: "the stack", resume: "download my resume (pdf)",
+      help: "list commands", about: "who I am and how I build", projects: "things I've built (some live)",
+      work: "my day job, briefly", skills: "the stack", resume: "download my resume (pdf)",
       contact: "how to reach me", clear: "clear the screen",
     };
 
@@ -181,33 +191,40 @@
       whoami: () => [
         line(`${esc(S.name)}`, "t-head"),
         line(`${esc(S.role.toLowerCase())} · tsworks · ${esc(S.location.split(",")[0].toLowerCase())}`, "t-mut"),
-        line("I build AI agents for production support, and the data systems they read from."),
+        line("I build things end to end: data, backends, and lately AI agents you can check."),
         gap, line('type <span class="t-acc">help</span> to look around, or tap a command below.', "t-dim"),
       ],
       about: () => [
         line(esc(S.intro)),
-        gap, line(`<span class="t-dim">now</span>  ${esc(S.now)}`),
-        line(`<span class="t-dim">certs</span> ${S.certifications.map((c) => esc(c.name)).join(", ")}`),
+        gap, line("how I build", "t-head"),
+        ...(S.principles || []).map((x, i) => line(`<span class="t-acc">${pad2(i + 1)}</span>  ${esc(x.title)}  <span class="t-dim">${esc(x.text)}</span>`)),
+        gap, line(`<span class="t-dim">now  </span> ${esc(S.now)}`),
+        line(`<span class="t-dim">into </span> ${esc((S.exploring || []).join(", "))}`),
       ],
       projects: () => {
-        const rows = [line("side projects", "t-head")];
+        const rows = [line("things I've built", "t-head")];
         S.projects.forEach((p, i) => {
-          rows.push(line(`<span class="t-acc">${pad2(i + 1)}</span>  ${esc(p.title)}${p.links && p.links.code ? `  ${link(p.links.code, "source")}` : ""}${p.links && p.links.live ? `  ${link(p.links.live, "live")}` : ""}`));
+          const L = p.links || {};
+          rows.push(line(`<span class="t-acc">${pad2(i + 1)}</span>  ${esc(p.title)}${L.live ? `  ${link(L.live, "try it live")}` : ""}${L.code ? `  ${link(L.code, "source")}` : ""}`));
           rows.push(line(`    ${esc((p.tags || []).slice(0, 5).join(" · "))}`, "t-dim"));
-        });
-        rows.push(gap, line("at work", "t-head"));
-        S.work.forEach((w) => {
-          const m = (w.metrics || [])[0];
-          rows.push(line(`<span class="t-warm">${m ? esc(m[0]).padEnd(8, " ") : "        "}</span>${esc(w.title)}`));
         });
         rows.push(gap, line('more detail: <a href="#projects" data-jump>scroll to projects</a>', "t-dim"));
         return rows;
       },
-      experience: () => S.experience.flatMap((x) => [
-        line(`<span class="t-acc">${esc(x.when)}</span>  ${esc(x.org)}, ${esc(x.role)}`),
-        ...(x.items || []).map((it) => line(`    ${esc(it.title)}  <span class="t-dim">${esc(it.sub || "")}</span>`)),
-        gap,
-      ]),
+      work: () => {
+        const W = S.work;
+        return [
+          line(`<span class="t-acc">${esc(W.when)}</span>  ${esc(W.org)}, ${esc(W.role)}`),
+          line(`    ${esc(W.client)}`, "t-dim"),
+          ...W.highlights.map((w) => {
+            const m = (w.metrics || [])[0];
+            return line(`    <span class="t-warm">${m ? esc(m[0]).padEnd(8, " ") : "        "}</span>${esc(w.title)}`);
+          }),
+          gap, line("earlier", "t-head"),
+          ...W.earlier.map((x) => line(`    ${esc(x.title)}  <span class="t-dim">${esc(x.sub || "")}</span>`)),
+          gap, line(`<span class="t-dim">edu  </span> ${esc(S.education.degree)}, ${esc(S.education.school)} (${esc(S.education.year)})`),
+        ];
+      },
       skills: () => S.skills.map(([k, items]) => line(`<span class="t-acc">[${esc(k)}]</span> ${esc(items.join(", "))}`)),
       resume: () => [
         line(`resume.pdf  <span class="t-dim">one page</span>`),
@@ -218,7 +235,7 @@
         line(`<span class="t-dim">github  </span>${link(S.github, S.github.replace("https://", ""))}`),
         line(`<span class="t-dim">linkedin</span>${link(S.linkedin, S.linkedin.replace("https://www.", ""))}`),
       ],
-      ls: () => [line('<span class="t-acc">projects/</span>  about.txt  experience.log  skills.toml  contact.txt  resume.pdf')],
+      ls: () => [line('<span class="t-acc">projects/</span>  about.txt  work.log  skills.toml  contact.txt  resume.pdf')],
       pwd: () => [line("/home/balaji")],
       date: () => [line(new Date().toLocaleString("en-IN", { timeZone: S.timezone, dateStyle: "full", timeStyle: "short" }) + " IST")],
       history: () => history.map((h, i) => line(`${String(i + 1).padStart(4, " ")}  ${esc(h)}`, "t-mut")),
@@ -230,10 +247,10 @@
       vim: () => [line("no editors on this box. you'd only need :q anyway.", "t-dim")],
       hello: () => [line('hey. <span class="t-acc">help</span> lists what I can do.')],
     };
-    C.hi = C.hello; C.vi = C.vim; C.nano = C.vim; C.emacs = C.vim; C.logout = C.exit; C.man = C.help; C["?"] = C.help;
+    C.experience = C.work; C.hi = C.hello; C.vi = C.vim; C.nano = C.vim; C.emacs = C.vim; C.logout = C.exit; C.man = C.help; C["?"] = C.help;
     C.cat = (args) => {
       const f = (args[0] || "").replace(/^\.\//, "");
-      const map = { "about.txt": "about", "experience.log": "experience", "skills.toml": "skills", "contact.txt": "contact" };
+      const map = { "about.txt": "about", "work.log": "work", "experience.log": "work", "skills.toml": "skills", "contact.txt": "contact" };
       if (f === "resume.pdf") return [line("binary file. try <span class=\"t-acc\">resume</span>.", "t-dim")];
       if (map[f]) return C[map[f]]();
       return [line(`cat: ${esc(f || "")}: no such file`, "t-warm")];
@@ -551,9 +568,9 @@
     const open = (url) => () => window.open(url, "_blank", "noopener");
     function build() {
       items = [
-        { g: "Go to", label: "Selected work", hint: "01", run: go("#work") },
-        { g: "Go to", label: "Experience", hint: "02", run: go("#experience") },
-        { g: "Go to", label: "Side projects", hint: "03", run: go("#projects") },
+        { g: "Go to", label: "Things I've built", hint: "01", run: go("#projects") },
+        { g: "Go to", label: "How I build", hint: "02", run: go("#about") },
+        { g: "Go to", label: "Work & experience", hint: "03", run: go("#work") },
         { g: "Go to", label: "Stack & certifications", hint: "04", run: go("#stack") },
         { g: "Go to", label: "Get in touch", hint: "05", run: go("#contact") },
         { g: "Go to", label: "Terminal", hint: "top", run: () => { go("#top")(); setTimeout(() => term && !coarse && term.focus(), 400); } },
@@ -562,8 +579,11 @@
         { g: "Actions", label: "Send an email", hint: "mailto", run: () => { location.href = "mailto:" + S.email; } },
         { g: "Links", label: "GitHub", hint: "Peduro", run: open(S.github) },
         { g: "Links", label: "LinkedIn", hint: "invenscien", run: open(S.linkedin) },
-        ...S.projects.filter((p) => p.links && (p.links.code || p.links.live)).map((p) => ({
-          g: "Projects", label: p.title, hint: p.links.live ? "live" : "source", run: open(p.links.live || p.links.code),
+        ...S.projects.filter((p) => p.links && p.links.live).map((p) => ({
+          g: "Projects", label: `${p.title} (live)`, hint: "try it", run: open(p.links.live),
+        })),
+        ...S.projects.filter((p) => p.links && p.links.code).map((p) => ({
+          g: "Projects", label: `${p.title} source`, hint: "github", run: open(p.links.code),
         })),
       ];
     }
@@ -691,7 +711,7 @@
         if (en.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.dataset.nav === en.target.id));
       }
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["work", "experience", "projects", "stack", "contact"].forEach((id) => { const s = document.getElementById(id); s && secIO.observe(s); });
+    ["projects", "about", "work", "stack", "contact"].forEach((id) => { const s = document.getElementById(id); s && secIO.observe(s); });
   }
 
   /* ---------------- boot ---------------- */
