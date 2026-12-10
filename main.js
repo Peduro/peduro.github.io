@@ -191,7 +191,7 @@
       whoami: () => [
         line(`${esc(S.name)}`, "t-head"),
         line(`${esc(S.role.toLowerCase())} · tsworks · ${esc(S.location.split(",")[0].toLowerCase())}`, "t-mut"),
-        line("I build things end to end: data, backends, and lately AI agents you can check."),
+        line("I work on data, backends and, lately, AI agents."),
         gap, line('type <span class="t-acc">help</span> to look around, or tap a command below.', "t-dim"),
       ],
       about: () => [

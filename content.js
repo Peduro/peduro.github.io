@@ -19,12 +19,11 @@ const SITE = {
   url: "https://invenx.vercel.app",
 
   // Hero. Wrap a phrase in *stars* to set it in the italic serif.
-  headline: "I turn messy data and plain questions into *answers you can check*.",
+  headline: "I build AI agents, data tools and web apps, *end to end*.",
   intro:
-    "I'm a software engineer in Bengaluru with 2 years of experience across Python, data and the web. " +
-    "I like building things end to end, and lately I've been deep in AI agents, retrieval and evaluation: " +
-    "getting an LLM to show its working so you can verify the answer. Some of what I build, you can try " +
-    "right here.",
+    "I'm a software engineer in Bengaluru with 2 years of experience in Python, data engineering and web " +
+    "development. At work I build AI agents and internal tools for production support. Outside work I build " +
+    "small projects to learn a technique properly; two of them have live demos below.",
   now: "Text-to-SQL with guardrails and an eval harness",
 
   // ---------------------------------------------------------------- projects (shown first)
@@ -41,7 +40,7 @@ const SITE = {
         "Schema card built from introspection plus a small semantic layer (what 'revenue' means), so the model uses the right formulas",
         "41-question execution-accuracy eval against hand-written gold SQL, three models compared",
       ],
-      metrics: [["97.6%", "accuracy, gpt-oss-120b"], ["3/3", "unanswerable questions declined"], ["75", "offline tests in CI"]],
+      metrics: [["40/41", "eval questions right, gpt-oss-120b"], ["3/3", "unanswerable questions declined"], ["75", "tests in CI"]],
       tags: ["Python", "DuckDB", "sqlglot", "FastAPI", "Groq", "pytest", "Vercel"],
       links: { code: "https://github.com/Peduro/duckdb-sql-agent", live: "https://duckdb-sql-agent.vercel.app" },
     },
@@ -49,8 +48,8 @@ const SITE = {
       title: "tablelens",
       year: "2026",
       blurb:
-        "Drop a CSV, Parquet or JSON file and get a data-quality report in about a second. DuckDB runs " +
-        "inside the browser tab as WebAssembly, so the file never leaves your machine.",
+        "Drop a CSV, Parquet or JSON file and get a data-quality report. DuckDB runs inside the browser " +
+        "tab as WebAssembly, so the file never leaves your machine.",
       points: [
         "12 checks in plain SQL: duplicate rows, reused IDs, mixed date formats, stray whitespace, case variants, IQR outliers, negative quantities",
         "Health score with the arithmetic printed on the page, and every issue carries the query that finds its rows",
@@ -86,28 +85,28 @@ const SITE = {
   // ---------------------------------------------------------------- how I build (the "about" section)
   principles: [
     {
-      title: "Show the evidence",
+      title: "Show where answers come from",
       text:
-        "An answer is only useful if you can check it. My agents attach the logs they used, the RAG pipeline " +
-        "cites its sources, and the SQL agent shows the query it ran.",
+        "The agents I build at work attach the logs they used, the RAG pipeline cites its sources, and the " +
+        "SQL agent shows the query it ran.",
     },
     {
-      title: "Measure before you trust",
+      title: "Test LLM output",
       text:
-        "I write the eval before I tune the prompt. The SQL agent is scored against hand-written gold queries; " +
-        "at work, every prompt release is replayed on past production data before it ships.",
+        "The SQL agent is scored against 41 hand-written questions and answers. At work, prompt changes are " +
+        "checked on past production data before release.",
     },
     {
       title: "Read-only by default",
       text:
-        "Tools that touch real systems shouldn't be able to break them. The diagnostics MCP server I built has " +
-        "100+ tools, and none of them can write.",
+        "Tools that touch real systems shouldn't be able to change them. The diagnostics MCP server I built " +
+        "has 100+ tools, all read-only.",
     },
     {
-      title: "Ship the whole thing",
+      title: "Finish small things",
       text:
-        "Data model, API, UI, deploy. I'd rather finish something small end to end than half-build something " +
-        "big. This site is plain HTML, CSS and JavaScript.",
+        "I prefer small projects I can take from data model to deployment. This site is plain HTML, CSS " +
+        "and JavaScript.",
     },
   ],
   exploring: ["Agent evals", "Text-to-SQL", "MCP servers", "DuckDB", "Hybrid search", "Guardrails"],
@@ -169,9 +168,9 @@ const SITE = {
         kind: "Data engineering",
         title: "Data platform and observability",
         body:
-          "Metadata-driven Azure Data Factory pipelines loading 24 source systems into Snowflake and PostgreSQL " +
-          "with incremental loads, a reconciliation monitor, and a Grafana observability dashboard that replaced " +
-          "a weekly report.",
+          "Production support for metadata-driven Azure Data Factory pipelines that load 24 source systems " +
+          "into Snowflake and PostgreSQL. Built a data reconciliation monitor and a Grafana dashboard that " +
+          "replaced a weekly metrics report.",
         metrics: [["24", "source systems"]],
         stack: ["Azure Data Factory", "Snowflake", "PostgreSQL", "Grafana"],
       },
