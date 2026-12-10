@@ -41,9 +41,9 @@ const SITE = {
         "Schema card built from introspection plus a small semantic layer (what 'revenue' means), so the model uses the right formulas",
         "41-question execution-accuracy eval against hand-written gold SQL, three models compared",
       ],
-      metrics: [["97.6%", "accuracy, gpt-oss-120b"], ["3/3", "unanswerable questions declined"], ["74", "offline tests in CI"]],
-      tags: ["Python", "DuckDB", "sqlglot", "FastAPI", "Groq", "pytest"],
-      links: { code: "https://github.com/Peduro/duckdb-sql-agent", live: "" },
+      metrics: [["97.6%", "accuracy, gpt-oss-120b"], ["3/3", "unanswerable questions declined"], ["75", "offline tests in CI"]],
+      tags: ["Python", "DuckDB", "sqlglot", "FastAPI", "Groq", "pytest", "Vercel"],
+      links: { code: "https://github.com/Peduro/duckdb-sql-agent", live: "https://duckdb-sql-agent.vercel.app" },
     },
     {
       title: "tablelens",
