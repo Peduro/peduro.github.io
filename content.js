@@ -41,9 +41,23 @@ const SITE = {
         "Schema card built from introspection plus a small semantic layer (what 'revenue' means), so the model uses the right formulas",
         "41-question execution-accuracy eval against hand-written gold SQL, three models compared",
       ],
-      metrics: [["97.6%", "accuracy, gpt-oss-120b"], ["3/3", "unanswerable questions declined"], ["64", "offline tests in CI"]],
+      metrics: [["97.6%", "accuracy, gpt-oss-120b"], ["3/3", "unanswerable questions declined"], ["74", "offline tests in CI"]],
       tags: ["Python", "DuckDB", "sqlglot", "FastAPI", "Groq", "pytest"],
       links: { code: "https://github.com/Peduro/duckdb-sql-agent", live: "" },
+    },
+    {
+      title: "tablelens",
+      year: "2026",
+      blurb:
+        "Drop a CSV, Parquet or JSON file and get a data-quality report in about a second. DuckDB runs " +
+        "inside the browser tab as WebAssembly, so the file never leaves your machine.",
+      points: [
+        "12 checks in plain SQL: duplicate rows, reused IDs, mixed date formats, stray whitespace, case variants, IQR outliers, negative quantities",
+        "Health score with the arithmetic printed on the page, and every issue carries the query that finds its rows",
+        "SQL console over the loaded table, Markdown and JSON export, no server and no build step",
+      ],
+      tags: ["DuckDB-WASM", "SQL", "JavaScript", "WebAssembly", "Data quality"],
+      links: { code: "https://github.com/Peduro/tablelens", live: "https://peduro.github.io/tablelens/" },
     },
     {
       title: "RAG Pipeline",
