@@ -178,7 +178,6 @@ kbd {
   margin-left: -2px; border-radius: 1px; background: var(--accent);
 }
 .bar-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
-.nav + .bar-right { margin-left: 8px; }
 .clock { display: none; font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 .kbd-btn {
   display: inline-flex; align-items: center; gap: 4px;
@@ -198,6 +197,7 @@ kbd {
 
 @media (min-width: 900px) {
   .nav { display: flex; }
+  .nav + .bar-right { margin-left: 8px; }
   .clock { display: inline; }
   .kbd-btn { min-height: 36px; padding: 0 10px; }
   .kbd-label-desk { display: inline-flex; }
